@@ -68,12 +68,13 @@ export type Database = {
         Row: {
           category: Database["public"]["Enums"]["food_category"]
           created_at: string
-          donor_id: string
+          distance: number | null
+          donor_id: string | null
           donor_name: string
           expiry_estimate: string
           food_name: string
-          food_risk_level: Database["public"]["Enums"]["food_risk_level"]
-          food_subtype: string
+          food_risk_level: Database["public"]["Enums"]["food_risk"] | null
+          food_subtype: string | null
           food_type: Database["public"]["Enums"]["food_type"]
           id: string
           image_url: string | null
@@ -89,12 +90,13 @@ export type Database = {
         Insert: {
           category?: Database["public"]["Enums"]["food_category"]
           created_at?: string
-          donor_id: string
+          distance?: number | null
+          donor_id?: string | null
           donor_name?: string
           expiry_estimate?: string
           food_name: string
-          food_risk_level?: Database["public"]["Enums"]["food_risk_level"]
-          food_subtype?: string
+          food_risk_level?: Database["public"]["Enums"]["food_risk"] | null
+          food_subtype?: string | null
           food_type?: Database["public"]["Enums"]["food_type"]
           id?: string
           image_url?: string | null
@@ -110,12 +112,13 @@ export type Database = {
         Update: {
           category?: Database["public"]["Enums"]["food_category"]
           created_at?: string
-          donor_id?: string
+          distance?: number | null
+          donor_id?: string | null
           donor_name?: string
           expiry_estimate?: string
           food_name?: string
-          food_risk_level?: Database["public"]["Enums"]["food_risk_level"]
-          food_subtype?: string
+          food_risk_level?: Database["public"]["Enums"]["food_risk"] | null
+          food_subtype?: string | null
           food_type?: Database["public"]["Enums"]["food_type"]
           id?: string
           image_url?: string | null
@@ -163,6 +166,27 @@ export type Database = {
         }
         Relationships: []
       }
+      sensor_data: {
+        Row: {
+          box_id: string | null
+          created_at: string | null
+          distance: number | null
+          id: number
+        }
+        Insert: {
+          box_id?: string | null
+          created_at?: string | null
+          distance?: number | null
+          id?: number
+        }
+        Update: {
+          box_id?: string | null
+          created_at?: string | null
+          distance?: number | null
+          id?: number
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           id: string
@@ -198,7 +222,7 @@ export type Database = {
       app_role: "donor" | "volunteer" | "receiver" | "admin"
       distribution_status: "pending" | "picked-up" | "in-transit" | "delivered"
       food_category: "human-consumption" | "animal-feed" | "biogas" | "compost"
-      food_risk_level: "high-risk" | "medium-risk" | "low-risk"
+      food_risk: "high-risk" | "medium-risk" | "low-risk"
       food_status:
         | "submitted"
         | "categorized"
@@ -338,7 +362,7 @@ export const Constants = {
       app_role: ["donor", "volunteer", "receiver", "admin"],
       distribution_status: ["pending", "picked-up", "in-transit", "delivered"],
       food_category: ["human-consumption", "animal-feed", "biogas", "compost"],
-      food_risk_level: ["high-risk", "medium-risk", "low-risk"],
+      food_risk: ["high-risk", "medium-risk", "low-risk"],
       food_status: [
         "submitted",
         "categorized",
